@@ -22,10 +22,10 @@ def get_neighbors_2D(
     x: int,
     y: int,
     use_diagonals: bool,
-    last_x: int,
-    last_y: int,
-    first_x: int = 0,
-    first_y: int = 0,
+    exclusive_ub_x: int,
+    exclusive_ub_y: int,
+    inclusive_lb_x: int = 0,
+    inclusive_lb_y: int = 0,
 ) -> List[Tuple[int, int]]:
     """Returns the coordinates of the neighbors for a given (x, y) coordinate pair in 2-dimensional space
 
@@ -33,37 +33,37 @@ def get_neighbors_2D(
         x (int): The x-coordinate, in a coordinate-system where left is negative and right is positive
         y (int): The y-coordinate, in a coordinate-system where down is negative and up is positive
         use_diagonals (bool): Indicates whether to return TL, TR, BL, BR neighbors too
-        last_x (int): The upper x-limit of the grid (such as len(grid[0]))
-        last_y (int): The upper y-limit of the grid (such as len(grid))
-        first_x (int, optional): The lower x-limit of the grid. Defaults to 0.
-        first_y (int, optional): The lower y-limit of the grid. Defaults to 0.
+        exclusive_ub_x (int): The upper x-limit of the grid (such as len(grid[0]))
+        exclusive_ub_y (int): The upper y-limit of the grid (such as len(grid))
+        inclusive_lb_x (int, optional): The lower x-limit of the grid. Defaults to 0.
+        inclusive_lb_y (int, optional): The lower y-limit of the grid. Defaults to 0.
 
     Returns:
         List[Tuple[int, int]]: List of (x, y) tuples that identify the valid neighbors.
     """
     neighbors = []
-    if y > first_y:
+    if y > inclusive_lb_y:
         # top
         neighbors.append((x, y - 1))
-        if x > first_x and use_diagonals:
+        if x > inclusive_lb_x and use_diagonals:
             # top left
             neighbors.append((x - 1, y - 1))
-        if x < last_x - 1 and use_diagonals:
+        if x < exclusive_ub_x - 1 and use_diagonals:
             # top right
             neighbors.append((x + 1, y - 1))
-    if y < last_y - 1:
+    if y < exclusive_ub_y - 1:
         # bottom
         neighbors.append((x, y + 1))
-        if x > first_x and use_diagonals:
+        if x > inclusive_lb_x and use_diagonals:
             # bottom left
             neighbors.append((x - 1, y + 1))
-        if x < last_x - 1 and use_diagonals:
+        if x < exclusive_ub_x - 1 and use_diagonals:
             # bottom right
             neighbors.append((x + 1, y + 1))
-    if x > first_x:
+    if x > inclusive_lb_x:
         # left
         neighbors.append((x - 1, y))
-    if x < last_x - 1:
+    if x < exclusive_ub_x - 1:
         # right
         neighbors.append((x + 1, y))
     return neighbors
