@@ -1,4 +1,4 @@
-from helper import problem_data, unrestricted_neighbors_2D
+from helper import problem_data
 from collections import defaultdict
 from math import prod
 
