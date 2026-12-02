@@ -14,6 +14,7 @@ prevs = [0, 0]
 for a, b in zip(problem_data, reordered):
     for idx, var in enumerate([a, b]):
         cur = pattern.index(var)
+        # This should probably just be a oneliner mod for both branches
         if prevs[idx] < cur:
             totals[idx] += cur - prevs[idx]
         else:
