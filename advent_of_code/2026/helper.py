@@ -6,7 +6,6 @@ from math import sqrt
 from typing import List, Tuple
 import pathlib
 
-
 BLOCK_CHARACTER = "█"
 __year__ = str(pathlib.Path(__file__).parent.resolve()).split("/")[-1]
 paths = [f"advent_of_code/{__year__}/input.txt", f"{__year__}/input.txt", "input.txt"]
@@ -86,6 +85,7 @@ def pprint_sparse_grid(grid: dict, clamp_range: int = 250):
 
 def unrestricted_neighbors_2D(x: int, y: int, use_diagonals: bool):
     return get_neighbors_2D(x, y, use_diagonals, maxsize, maxsize, -maxsize, -maxsize)
+
 
 def get_neighbors_2D(
     x: int,
@@ -376,3 +376,12 @@ def throw(msg: str = "Unreachable code detected"):
 
 def get_md5_hash(s: str):
     return md5(s.encode()).hexdigest()
+
+
+def count(input_data: str) -> dict:
+    d = {}
+    for char in input_data:
+        if char not in d:
+            d[char] = 0
+        d[char] += 1
+    return d
