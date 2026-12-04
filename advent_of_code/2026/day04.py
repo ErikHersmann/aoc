@@ -60,4 +60,5 @@ for line in problem_data.splitlines():
     total += buh
 
 print(total)
+print(giga_string)
 print(len(giga_string))
