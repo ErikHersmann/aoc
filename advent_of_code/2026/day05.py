@@ -7,12 +7,11 @@ from sys import setrecursionlimit
 
 setrecursionlimit(10**9)
 
-problem_data = "[9] [*9] [/2] [1->9] [oct] [bksp]"
-
 PART_1 = [True]
 problem_data =  problem_data.split()
 seen = set()
 
+# TODO: CLEAN UP THIS MESS
 def dp(displayed_value, depth):
     if (
         (PART_1[0] and depth >= 4)
@@ -48,5 +47,11 @@ def dp(displayed_value, depth):
             else:
                 dp(int(str(displayed_value) + inst), depth)
 
+PART_1 = [True]
 dp(0, 0)
-print(sum(seen))
+# TODO: Part 1 seems to be wrong
+print(f"Part 1: {sum(seen)}")
+seen = set()
+PART_1 = [False]
+dp(0, 0)
+print(f"Part 2: {sum(seen)}")
