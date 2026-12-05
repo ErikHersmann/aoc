@@ -4,52 +4,53 @@ from collections import defaultdict
 from itertools import product
 from sys import setrecursionlimit
 
-
 setrecursionlimit(10**9)
+problem_data = [
+    inst.removeprefix("[").removesuffix("]") for inst in problem_data.split()
+]
 
-PART_1 = [True]
-problem_data =  problem_data.split()
-seen = set()
 
-# TODO: CLEAN UP THIS MESS
-def dp(displayed_value, depth):
-    if (
-        (PART_1[0] and depth >= 4)
-        or displayed_value in seen
-        or len(str(displayed_value)) > 4
+def dp(current_number, number_of_button_presses):
+    if (PART_1[0] and number_of_button_presses >= 4) or (
+        not PART_1[0] and (len(str(current_number)) > 4 or current_number in seen)
     ):
         return
-    depth += 1
-    seen.add(displayed_value)
+    number_of_button_presses += 1
+    seen.add(current_number)
     for inst in problem_data:
-        if inst.startswith("[*"):
-            inst = int(inst.removeprefix("[*").removesuffix("]"))
-            dp(int(displayed_value) * inst, depth)
-        elif inst.startswith("[/"):
-            inst = int(inst.removeprefix("[/").removesuffix("]"))
-            dp(int(displayed_value) // inst, depth)
+        if inst.startswith("*"):
+            dp(
+                int(current_number) * int(inst.removeprefix("*")),
+                number_of_button_presses,
+            )
+        elif inst.startswith("/"):
+            dp(
+                int(current_number) // int(inst.removeprefix("/")),
+                number_of_button_presses,
+            )
         elif "->" in inst:
-            inst = inst.removeprefix("[").removesuffix("]")
-            left, right = inst.split("->")
-            tar = int(str(displayed_value).replace(left, right))
-            dp(tar, depth)
-        elif "[oct]" == inst:
-            tar = int(oct(int(displayed_value))[2:])
-            dp(tar, depth)
-        elif "[bksp]" == inst:
-            displayed_value = str(displayed_value)
-            if len(displayed_value) > 1:
-                dp(int(displayed_value[:-1]), depth)
-        else:
-            inst = inst.removeprefix("[").removesuffix("]")
-            if displayed_value == 0:
-                dp(int(inst), depth)
+            dp(
+                int(str(current_number).replace(*inst.split("->"))),
+                number_of_button_presses,
+            )
+        elif "oct" == inst:
+            dp(int(oct(int(current_number))[2:]), number_of_button_presses)
+        elif "bksp" == inst:
+            current_number = str(current_number)
+            if len(current_number) > 1:
+                dp(int(current_number[:-1]), number_of_button_presses)
             else:
-                dp(int(str(displayed_value) + inst), depth)
+                dp(0, number_of_button_presses)
+        else:
+            if current_number == 0:
+                dp(int(inst), number_of_button_presses)
+            else:
+                dp(int(str(current_number) + inst), number_of_button_presses)
 
+
+seen = set()
 PART_1 = [True]
 dp(0, 0)
-# TODO: Part 1 seems to be wrong
 print(f"Part 1: {sum(seen)}")
 seen = set()
 PART_1 = [False]
