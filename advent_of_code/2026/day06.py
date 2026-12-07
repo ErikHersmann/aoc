@@ -29,6 +29,7 @@ for line in problem_data.splitlines():
     for o_node in rights:
         graph[node].add(o_node)
         graph[o_node].add(node)
+print(len(graph))
 
 
 LL_NEIGHBORS = None
@@ -156,7 +157,6 @@ print((p3[0] + v34[0], p3[1] + v34[1]))
 # We grab our three points, calculate the 3 vectors between them in our "incorrect" coordinate system
 # We grab our 3 positions from the problem statement also compute the correct vectors for those
 # Next we try to solve the ES in a way to allows all 3 vectors to be correct somehow
-
 
 
 # 36, 53 is the correct answer
