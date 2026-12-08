@@ -1,15 +1,11 @@
-from helper import problem_data, transform, UP, RIGHT, DOWN, LEFT, throw
-from math import prod
+from helper import problem_data, throw
 from collections import defaultdict
-from itertools import product
-from sys import setrecursionlimit
 from copy import deepcopy
 
 ats = defaultdict(tuple)
 froms = defaultdict(tuple)
 betweens = defaultdict(tuple)
 extended_betweens = defaultdict(tuple)
-
 
 for line in problem_data.splitlines():
     if "from" in line:
@@ -28,37 +24,52 @@ for line in problem_data.splitlines():
         left, right = line.split(" is at ")
         rights = map(int, right.split(","))
         ats[left] = tuple(rights)
-        continue
     else:
         throw()
-        
-current_x_keys = set()
-x_key_path = []
 
+equal_nodes = defaultdict(list)
 
-while "SHOVEL" not in ats and "X" not in ats:
-    for key in ats:
-        if key in froms:
-            froms.pop(key)
-        if key in betweens:
-            betweens.pop(key)
-        if key in extended_betweens:
-            extended_betweens.pop(key)
+while "X" not in ats:
     from_keys = deepcopy(list(froms.keys()))
+    duplicate_check = defaultdict(list)
     for from_key in from_keys:
-        (coords, target) = froms[from_key]
+        coords, target = froms[from_key]
+        duplicate_check[(coords, target)].append(from_key)
         if target in ats:
-            (x, y) = ats[target]
-            ats[from_key] = (x+coords[0], y+coords[1])
+            x, y = ats[target]
+            value = (x + coords[0], y + coords[1])
+            ats[from_key] = value
             froms.pop(from_key)
+    for key, origin_nodes in duplicate_check.items():
+        if len(origin_nodes) > 1:
+            for origin_node in origin_nodes:
+                temp = deepcopy(origin_nodes)
+                temp.remove(origin_node)
+                equal_nodes[origin_node].extend(list(temp))
+    # Duplicate from check here, add those to an equals list
     between_keys = deepcopy(list(betweens.keys()))
+    duplicate_check = defaultdict(list)
     for between_key in between_keys:
-        (first, second) = betweens[between_key]
+        first, second = betweens[between_key]
+        duplicate_check[(first, second)].append(between_key)
         if first in ats and second in ats:
             first = ats[first]
             second = ats[second]
-            ats[between_key] = ((first[0] + second[0])//2, (first[1]+second[1])//2)
+            value = (
+                (first[0] + second[0]) // 2,
+                (first[1] + second[1]) // 2,
+            )
+            ats[between_key] = value
             betweens.pop(between_key)
+    for key, origin_nodes in duplicate_check.items():
+        if len(origin_nodes) > 1:
+            for origin_node in origin_nodes:
+                temp = deepcopy(origin_nodes)
+                temp.remove(origin_node)
+                assert type(equal_nodes[origin_node]) != type(set), equal_nodes[origin_node]
+                equal_nodes[origin_node].extend(list(temp))
+
+    # Duplicate between check here
 
     extended_between_keys = deepcopy(list(extended_betweens.keys()))
     for extended_between_key in extended_between_keys:
@@ -66,15 +77,33 @@ while "SHOVEL" not in ats and "X" not in ats:
         if first in ats and second in ats:
             first = ats[first]
             second = ats[second]
-            ats[extended_between_key] = (
+            value = (
                 first[0] + 2 * (second[0] - first[0]),
                 first[1] + 2 * (second[1] - first[1]),
             )
+            ats[extended_between_key] = value
             extended_betweens.pop(extended_between_key)
-            
-    # Combine information from multiple dicts such as if A is x, y from B and B between C and D then C is x*,y* from A, obviously this should go to any depth
-    # maybe an approach that builds up the froms dictionary in each iteration
-    # Print out the entire chain starting from X until the most recent key is no longer in a dictionary
+
+    pass
+    for left in equal_nodes:
+        for right in equal_nodes[left]:
+            if left in froms:
+                froms[right] = froms[left]
+            elif right in froms:
+                froms[left] = froms[right]
+
+            if left in betweens:
+                betweens[right] = betweens[left]
+            elif right in betweens:
+                betweens[left] = betweens[right]
+
+            if left in extended_betweens:
+                extended_betweens[right] = extended_betweens[left]
+            elif right in extended_betweens:
+                extended_betweens[left] = extended_betweens[right]
+    
     print(len(ats), len(froms), len(betweens), len(extended_betweens))
+
+
 print(",".join([str(x) for x in ats["SHOVEL"]]))
 print(",".join([str(x) for x in ats["X"]]))
