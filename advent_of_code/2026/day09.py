@@ -5,17 +5,17 @@ from itertools import product
 from sys import setrecursionlimit
 from copy import deepcopy
 
-problem_data = """..........
-.|.F..|...
-..|....-..
-...L.F-..J
-L...#...-.
-.....-...|
-..7#L..|..
-|.........
-..||..-.-.
-..........
-"""
+# problem_data = """..........
+# .|.F..|...
+# ..|....-..
+# ...L.F-..J
+# L...#...-.
+# .....-...|
+# ..7#L..|..
+# |.........
+# ..||..-.-.
+# ..........
+# """
 
 
 bases = {'|': 2,
@@ -42,25 +42,32 @@ while len(damaged_positions) != prev_len_damaged:
     temp = set()
     for damaged_position in damaged_positions:
         (x, y) = damaged_position
+        if y == 7:
+            pass
         up, down, left, right = unrestricted_neighbors_2D(x, y, False)
-        up_blocked = up not in positions or positions[up] in ["L", "J", "-"]
-        down_blocked =  down not in positions or positions[down] in ["F", "7", "-"]
-        right_blocked = right not in positions or positions[right] in ["F", "L", "|"]
-        left_blocked = left not in positions or positions[left] in ["J", "7", "|"]
-        if not left_blocked and not right_blocked:
+        has_down_conn = down in positions and positions[down] in ["L", "J", "|"]
+        has_up_conn = up in positions and positions[up] in ["F", "7", "|"]
+        has_right_conn = right in positions and positions[right] in ["7", "J", "-"]
+        has_left_conn = left in positions and positions[left] in ["L", "F", "-"]
+        up_blocked = up not in positions or positions[up] in ["L", "J", "-", "#"]
+        down_blocked =  down not in positions or positions[down] in ["F", "7", "-", "#"]
+        right_blocked = right not in positions or positions[right] in ["F", "L", "|", "#"]
+        left_blocked = left not in positions or positions[left] in ["J", "7", "|", "#"]
+        if (has_left_conn and has_right_conn) or (up_blocked and down_blocked):
             positions[damaged_position] = "-"
-        elif not up_blocked and not down_blocked:
+        elif (has_up_conn and has_down_conn) or (left_blocked and right_blocked):
             positions[damaged_position] = "|"
-        elif not down_blocked and not right_blocked:
+        elif (has_down_conn and has_right_conn) or (left_blocked and up_blocked):
             positions[damaged_position] = "F"
-        elif not down_blocked and not left_blocked:
+        elif (has_left_conn and has_down_conn) or (up_blocked and right_blocked):
             positions[damaged_position] = "7"
-        elif not up_blocked and not right_blocked:
+        elif (has_up_conn and has_right_conn) or (left_blocked and down_blocked):
             positions[damaged_position] = "L"
-        elif not up_blocked and not left_blocked:
+        elif (has_up_conn and has_left_conn) or (right_blocked and down_blocked):
             positions[damaged_position] = "J"
         else:
             temp.add(damaged_position)
+        pass
     damaged_positions = temp
 
 for pos, char in positions.items():
@@ -69,7 +76,17 @@ for pos, char in positions.items():
 print(part_1)
 
 
-for y in range(max_y):
-    for x in range(max_x):
-        print(positions[(x, y)] if (x, y) in positions else ".", end="")
-    print()
+# for y in range(max_y):
+#     for x in range(max_x):
+#         print(positions[(x, y)] if (x, y) in positions else ".", end="")
+#     print()
+
+
+# |||....JLJ
+# ||||..---7
+# LJLJL----J
+
+
+# |||F...JLJ
+# ||||..---7
+# LJLJL----J
