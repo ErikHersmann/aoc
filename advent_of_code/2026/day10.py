@@ -1,11 +1,7 @@
-from helper import problem_data, unrestricted_neighbors_2D, throw, UP, DOWN, RIGHT, LEFT, maxsize
+from helper import problem_data, unrestricted_neighbors_2D, UP, DOWN, RIGHT, LEFT
 from math import prod
-from collections import defaultdict, deque
-from itertools import product
+from collections import deque
 from sys import setrecursionlimit
-from copy import deepcopy
-
-setrecursionlimit(0x7FFFFFFF)
 
 def find_shelter(current, positions, targets):
     cache = {}
@@ -30,7 +26,7 @@ def find_shelter(current, positions, targets):
 
 def find_shelter_2(current_positions, positions, targets):
     cache = {}
-    best = 10000
+    best = 400
     args_1 = deque()
     args_2 = deque()
     args_1.append(tuple(current_positions))
@@ -82,31 +78,6 @@ def part_2(region):
     print(instructions)
     return instructions
 
-# problem_data = """###################
-# #@#...#@....#@....#
-# #.#.#.#.###.#.#####
-# #...#.#.#.#.#.#...#
-# #.#####.#.#.#.#.#.#
-# #....S#...#S#...#S#
-# ###################
-
-# #########################
-# #@..#.#@....#@..#.#@....#
-# #.###.#.#####.#.#.#####.#
-# #.....#.#...#.#.#.#.#...#
-# #####.#.#.###.###.#.#.###
-# #....S#....S#....S#....S#
-# #########################
-
-# #########################
-# #@..#...#@....#.#@......#
-# #.#.#.#.#.#####.#.#.#####
-# #.#...#.#.#.....#.#.....#
-# #.#######.#.###.#.#####.#
-# #...#...#.#...#.#.#...#.#
-# #.#.#.###.###.#.#.###.#.#
-# #.#....S#.....#S#...#..S#
-# #########################"""
 
 
 regions = problem_data.split("\n\n")
