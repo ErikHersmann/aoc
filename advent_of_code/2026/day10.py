@@ -2,6 +2,7 @@ from helper import problem_data, unrestricted_neighbors_2D, UP, DOWN, RIGHT, LEF
 from math import prod
 from collections import deque
 from sys import setrecursionlimit
+from time import time_ns
 
 def find_shelter(current, positions, targets):
     cache = {}
@@ -26,7 +27,7 @@ def find_shelter(current, positions, targets):
 
 def find_shelter_2(current_positions, positions, targets):
     cache = {}
-    best = 400
+    best = 600
     args_1 = deque()
     args_2 = deque()
     args_1.append(tuple(current_positions))
@@ -75,14 +76,13 @@ def part_1(region):
 def part_2(region):
     positions, robots, shelters = get_all(region)
     instructions = find_shelter_2(robots, positions, shelters)
-    print(instructions)
     return instructions
 
 
 
 regions = problem_data.split("\n\n")
 
-
+start = time_ns()
 total_1 = []
 total_2 = []
 for region in regions:
@@ -90,3 +90,4 @@ for region in regions:
     total_2.append(part_2(region))
 print(f"Part 1: {prod(total_1)}")
 print(f"Part 2: {prod(total_2)}")
+print((time_ns() - start)/(10**9), "s")
