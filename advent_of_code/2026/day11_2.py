@@ -1,8 +1,7 @@
 from sys import maxsize
 
+iss = set()
 for i in range(-maxsize, maxsize):
-    if not i%100000:
-        print(i)
     acc = i
     acc = -129989700727694 - acc if acc < -65207768133879 else acc
     acc = acc + 867
@@ -193,3 +192,5 @@ for i in range(-maxsize, maxsize):
     acc = 4650 - acc
     if acc == 2026:
         print(i)
+        iss.add(i)
+        print(len(iss))
